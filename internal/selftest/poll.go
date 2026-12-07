@@ -62,7 +62,8 @@ type scanResult struct {
 //   - a disk whose log can't be read gets ReadSuccess false and keeps its previous log;
 //   - disks no longer in the scan are dropped.
 //
-// It fails only when the scan itself fails: the previous State should then be kept as is.
+// It fails only when the scan itself fails or ctx is done: the previous State should then be
+// kept as is.
 func Poll(ctx context.Context, smartctl Smartctl, prev State) (State, error) {
 	scan, err := runScan(ctx, smartctl)
 	if err != nil {
@@ -75,6 +76,10 @@ func Poll(ctx context.Context, smartctl Smartctl, prev State) (State, error) {
 		previous, known := prev.Devices[name]
 
 		status, out, err := smartctl.Run(ctx, "--json", "-n", fmt.Sprintf("standby,%d", standbyExitStatus), "-l", "selftest", d.Name)
+		if ctx.Err() != nil {
+			// Cut short (shutdown): the disk isn't unreadable, and the run isn't complete.
+			return State{}, ctx.Err()
+		}
 		if err == nil && status == standbyExitStatus {
 			if known {
 				state.Devices[name] = previous

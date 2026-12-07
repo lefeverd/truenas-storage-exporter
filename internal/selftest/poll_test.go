@@ -143,6 +143,20 @@ func TestPoll_DiskGoneFromTheScanIsDropped(t *testing.T) {
 	assert.Equal(t, []string{"sda"}, after.DeviceNames())
 }
 
+func TestPoll_CancelledMidwayFailsTheRun(t *testing.T) {
+	// At shutdown: the scan went through, then the remaining disk reads are cut short. They
+	// aren't unreadable disks, and the run must not count as a success.
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	smartctl := &fakeSmartctl{t: t, scan: scanOf(t, "sda"), devices: map[string]reply{
+		"/dev/sda": {status: -1, err: context.Canceled},
+	}}
+
+	_, err := Poll(ctx, smartctl, State{})
+
+	assert.ErrorIs(t, err, context.Canceled)
+}
+
 func TestPoll_FailedScanFailsTheRun(t *testing.T) {
 	failures := map[string]reply{
 		"could not run":     {status: -1, err: errors.New("exec: smartctl: not found")},
