@@ -1,0 +1,50 @@
+{
+  "nvme0": {
+    "long": {
+      "last_completed_hours": 462,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    },
+    "short": {
+      "last_completed_hours": 387,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    }
+  },
+  "nvme1": {
+    "long": {
+      "last_completed_hours": 25366,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    },
+    "short": {
+      "last_completed_hours": 25291,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    }
+  },
+  "sda": {
+    "long": {
+      "last_completed_hours": 13814,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    },
+    "short": {
+      "last_completed_hours": 13726,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    }
+  },
+  "sdc": {
+    "long": {
+      "last_completed_hours": 9558,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    },
+    "short": {
+      "last_completed_hours": 9471,
+      "latest_passed": true,
+      "latest_status": "Completed without error"
+    }
+  }
+}
